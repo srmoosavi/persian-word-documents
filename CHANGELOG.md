@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-24 (pre-release)
+
 ### Added
 
 - Recommended body and heading fonts by document type (`SKILL.md`, section 3) and a font catalog with sources and license notes (`FONTS.md`).
@@ -38,5 +40,6 @@ First public pre-release, for feedback before 1.0.
 - 9 structural tests and a GitHub Actions workflow.
 - Documentation in English and Persian; security policy; font licensing notes.
 
-[Unreleased]: https://github.com/srmoosavi/persian-word-documents/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/srmoosavi/persian-word-documents/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/srmoosavi/persian-word-documents/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/srmoosavi/persian-word-documents/releases/tag/v0.9.0

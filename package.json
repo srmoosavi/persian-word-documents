@@ -1,6 +1,6 @@
 {
   "name": "persian-word-documents",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "description": "A skill that helps Claude create correct right-to-left Persian (Farsi) Word documents.",
   "license": "MIT",
