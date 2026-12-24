@@ -3,7 +3,7 @@
 **A skill that helps Claude produce correct right-to-left Persian (Farsi) Word documents.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1C7C7D.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.0--pre-1F3A5F.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.10.0--pre-1F3A5F.svg)](CHANGELOG.md)
 [![CI](https://github.com/srmoosavi/persian-word-documents/actions/workflows/ci.yml/badge.svg)](https://github.com/srmoosavi/persian-word-documents/actions/workflows/ci.yml)
 
 [فارسی](README.fa.md) · [Security](SECURITY.md) · [Fonts](FONTS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
