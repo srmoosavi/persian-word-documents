@@ -33,9 +33,41 @@ Use this skill whenever a Word/.docx deliverable contains Persian text: proposal
 | Formula / pure Latin line | Separate paragraph **without** `bidirectional`, centered, e.g. Cambria Math italic |
 | Code, paths, file names | Inline: an LTR run (`rightToLeft: false`) wrapped in LRM marks (U+200E) — without them `~/.claude/skills/` or `examples/` get reordered inside RTL text. In helper text use backticks: ``شاخه `examples/` ``. A table cell that is only Latin/code becomes an LTR centered paragraph (helper does it automatically) |
 
-## 3. Fonts — choose a path (no fixed font)
+## 3. Fonts — recommend by document type, then choose a path
 
 Every run needs both a Persian (`cs`) font and a Latin (`ascii`/`hAnsi`) partner.
+
+**Order of choice:** (1) the user's or organization's stated font; (2) the table below; (3) if the recipient's machine is unknown and fonts can't be embedded, path C. **Use only fonts named in this section** unless the user asks for another.
+
+| Document type — نوع سند | Body (cs) | Headings (cs) |
+|---|---|---|
+| نامه رسمی، مکاتبات اداری | B Nazanin | B Titr |
+| قرارداد | B Nazanin | B Titr |
+| صورت‌جلسه | B Mitra | B Titr |
+| دستورالعمل، آیین‌نامه، روش اجرایی | B Nazanin | B Titr |
+| گزارش مدیریتی | B Mitra | Estedad (bold) |
+| گزارش فنی و مهندسی | Vazirmatn | Vazirmatn (bold) |
+| مستندات نرم‌افزاری | Vazirmatn | Vazirmatn (bold) |
+| داشبورد مدیریتی | Vazirmatn | Estedad (bold) |
+| تحقیق دانشگاهی، گزارش طولانی | B Lotus | B Titr |
+| کتاب، متن بلند خواندنی (متن‌باز) | Noto Naskh Arabic | Vazirmatn (bold) |
+| جزوه آموزشی | Parastoo | Estedad (bold) |
+| راهنما، پرسشنامه | Samim | Samim (bold) |
+| فرم و چک‌لیست | Shabnam | Shabnam (bold) |
+| پروپوزال تجاری | Estedad | Estedad (bold) |
+| کاتالوگ محصولات | IRANSans (paid) or Vazirmatn | same font (bold) |
+| دعوت‌نامه، تقدیرنامه | B Nazanin | IranNastaliq (title only) |
+
+Font notes:
+- **Family name vs weight:** "Estedad (bold)" means `font.cs: "Estedad"` with `bold: true`, not a family called "Estedad Bold". With the helper set `h.T.title = "Estedad"; h.T.titleBold = true`. Leave `titleBold` false for B Titr.
+- **IRANSans / IRANSansX** needs a paid license from FontIran. Recommend it only if the user or organization already owns it; otherwise use Vazirmatn.
+- **Other good choices:** Sahel (training and general reports); B Zar (classic body); B Yekan (modern classic headings); IRNazanin, IRMitra, IRLotus, IRTitr (standardized Unicode counterparts of the B fonts, for organizations that require them).
+- **Display only, never body text:** B Titr, IRTitr, IranNastaliq (also «بسمه تعالی»), Lalezar (catalog and poster titles).
+- **Do not mix** more than one body and one heading family in a document.
+- **Start sizes (body):** B Nazanin, B Lotus, B Mitra, IR* 13–14 pt; Parastoo, Noto Naskh Arabic 12–13 pt; Vazirmatn, Estedad, Sahel, Samim, Shabnam, IRANSans 11–12 pt. Check the rendered pages and adjust.
+- Tell the user which fonts were chosen and that they must be installed (sources in `FONTS.md`).
+
+### Font paths
 
 | Path | When | Body (cs) | Headings (cs) | Latin partner |
 |---|---|---|---|---|
@@ -98,7 +130,7 @@ const d = require("docx");
 const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle, AlignmentType, HeadingLevel, ImageRun, VerticalAlign, TableLayoutType } = d;
 
 const T = { // theme — change freely
-  body: "B Nazanin", title: "B Titr", latin: "Times New Roman", mono: "Consolas",
+  body: "B Nazanin", title: "B Titr", titleBold: false, latin: "Times New Roman", mono: "Consolas",
   navy: "1F3A5F", teal: "1C7C7D", tint: "E3F1F1", line: "C9D1DA", ink: "1E2A36", muted: "5B6B7B", zebra: "F4F7FA",
   W: 9638, // A4 width 11906 − 2×1134 margins (DXA)
 };
@@ -129,9 +161,9 @@ const P = (t, o = {}) => new Paragraph({ bidirectional: true, alignment: o.align
   spacing: { before: o.before || 0, after: o.after ?? 140, line: o.line || 312 }, keepNext: o.keepNext, children: runs(t, o) });
 const H1 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_1, bidirectional: true, alignment: AlignmentType.BOTH, keepNext: true,
   spacing: { before: 440, after: 220 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: T.teal, space: 6 } },
-  children: [run(t, { font: T.title, size: 34, color: T.navy })] });
+  children: [run(t, { font: T.title, bold: T.titleBold, size: 34, color: T.navy })] });
 const H2 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_2, bidirectional: true, alignment: AlignmentType.BOTH, keepNext: true,
-  spacing: { before: 260, after: 120 }, children: [run(t, { font: T.title, size: 27, color: T.teal })] });
+  spacing: { before: 260, after: 120 }, children: [run(t, { font: T.title, bold: T.titleBold, size: 27, color: T.teal })] });
 const bullet = (t) => new Paragraph({ bidirectional: true, alignment: AlignmentType.BOTH, numbering: { reference: "bul", level: 0 },
   spacing: { after: 90, line: 312 }, children: runs(t) });
 const num = (i, t) => new Paragraph({ bidirectional: true, alignment: AlignmentType.BOTH, indent: { left: 560, hanging: 400 },
@@ -192,8 +224,8 @@ function leftBlock(paragraphs, leftWidth = 4238) {
 const docDefaults = () => ({
   styles: { default: { document: { run: { font: font(T.body), size: 26, sizeComplexScript: 26, rightToLeft: true, language: { value: "en-US", bidirectional: "fa-IR" } } } },
     paragraphStyles: [
-      { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: font(T.title), size: 34, sizeComplexScript: 34, color: T.navy }, paragraph: { outlineLevel: 0 } },
-      { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: font(T.title), size: 27, sizeComplexScript: 27, color: T.teal }, paragraph: { outlineLevel: 1 } }] },
+      { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: font(T.title), bold: T.titleBold, boldComplexScript: T.titleBold, size: 34, sizeComplexScript: 34, color: T.navy }, paragraph: { outlineLevel: 0 } },
+      { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: font(T.title), bold: T.titleBold, boldComplexScript: T.titleBold, size: 27, sizeComplexScript: 27, color: T.teal }, paragraph: { outlineLevel: 1 } }] },
   numbering: { config: [{ reference: "bul", levels: [{ level: 0, format: d.LevelFormat.BULLET, text: "■", alignment: AlignmentType.START,
     style: { paragraph: { indent: { left: 520, hanging: 300 } }, run: { color: T.teal, size: 16, sizeComplexScript: 16 } } }] }] },
 });
