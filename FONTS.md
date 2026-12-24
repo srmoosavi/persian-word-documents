@@ -15,10 +15,39 @@ Official sources for path B:
 
 - Vazirmatn — https://github.com/rastikerdar/vazirmatn
 - Sahel — https://github.com/rastikerdar/sahel-font
-- Samim — https://github.com/rastikerdar/samim-font
-- Shabnam — https://github.com/rastikerdar/shabnam-font
+- Samim — https://github.com/rastikerdar/samim-font (no longer developed)
+- Shabnam — https://github.com/rastikerdar/shabnam-font (no longer developed)
 - Parastoo — https://github.com/rastikerdar/parastoo-font
 - Estedad — https://github.com/aminabedi68/Estedad
+- Noto Naskh Arabic — https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic
+- Lalezar — https://fonts.google.com/specimen/Lalezar
+
+## Recommended fonts and their use
+
+| Font | نام فارسی | Use | کاربرد |
+|---|---|---|---|
+| B Nazanin | بی نازنین | Letters, contracts, office documents | مکاتبات، قراردادها و اسناد اداری |
+| B Mitra | بی میترا | Minutes, letters, formal reports | صورت‌جلسه‌ها، نامه‌ها و گزارش‌های رسمی |
+| B Lotus | بی لوتوس | Long reports, course notes | گزارش‌های طولانی، جزوه‌ها و مستندات |
+| B Titr | بی تیتر | Main titles and headings only | فقط عنوان‌ها و سرفصل‌ها |
+| Parastoo | پرستو | Educational and study texts | متون آموزشی و مطالعاتی |
+| Sahel | ساحل | Reports and training material | گزارش‌ها و جزوه‌های آموزشی |
+| Samim | صمیم | Guides, questionnaires | راهنماها و پرسشنامه‌ها |
+| Vazirmatn | وزیرمتن | Technical reports, tables | گزارش‌های فنی و جدول‌ها |
+| Estedad | استعداد | Proposals, modern documents | پروپوزال‌ها و مستندات مدرن |
+| Shabnam | شبنم | Forms, checklists | فرم‌ها و چک‌لیست‌ها |
+| IRANSans | ایران‌سنس | Catalogs, corporate documents (paid) | کاتالوگ‌ها و مستندات سازمانی (پولی) |
+| Noto Naskh Arabic | نوتو نسخ | Books and long reading | کتاب و متن بلند |
+| IRNazanin, IRMitra, IRLotus, IRTitr | فونت‌های استاندارد IR | Where standardized fonts are required | جایی که فونت استاندارد الزامی است |
+| IranNastaliq | ایران نستعلیق | Decorative titles, «بسمه تعالی» | عنوان تزیینی و «بسمه تعالی» |
+| Lalezar | لاله‌زار | Poster and catalog titles | عنوان پوستر و کاتالوگ |
+
+The document-type matrix (which body and heading font for which document) is in section 3 of `SKILL.md`.
+
+Licensing notes:
+
+- **IRANSans / IRANSansX** is a commercial font; buy a license from FontIran (https://fontiran.com) before using it.
+- **IR series and IranNastaliq** were released by Iran's Supreme Council of ICT / Supreme Council for Information Dissemination. Check the terms of the copy you download.
 
 ## Sharing documents outside your organization
 

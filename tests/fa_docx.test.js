@@ -71,3 +71,19 @@ test("captions are numbered with Persian digits", async () => {
   const xml = await build([h.tcap("نمونه")]);
   assert.match(xml, /جدول [۰-۹]+ — نمونه/);
 });
+
+test("titleBold makes headings bold in the complex script", async () => {
+  const boldCs = async () => {
+    const xml = await build([h.H1("عنوان"), h.H2("زیرعنوان")]);
+    return (xml.match(/<w:bCs\/>/g) || []).length;
+  };
+  const saved = h.T.titleBold;
+  try {
+    h.T.titleBold = false;
+    assert.strictEqual(await boldCs(), 0);
+    h.T.titleBold = true;
+    assert.strictEqual(await boldCs(), 2);
+  } finally {
+    h.T.titleBold = saved;
+  }
+});

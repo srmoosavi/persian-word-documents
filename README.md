@@ -73,7 +73,7 @@ Compare the result with [`docs/images/sample-letter.png`](docs/images/sample-let
 
 ## Choosing fonts
 
-The skill never forces a font. It picks one of four paths from your stated preference, or asks:
+The skill never forces a font. Your stated preference wins; otherwise it recommends body and heading fonts by document type (letter, contract, technical report, form, proposal and so on; see section 3 of `SKILL.md`) within one of four paths:
 
 | Path | Use when | Examples |
 |---|---|---|
@@ -106,7 +106,7 @@ The module also works without Claude:
 ```bash
 npm ci
 npm run example     # writes examples/minimal-letter.docx
-npm test            # 9 structural checks (RTL sections, alignment, LTR paths, Persian digits …)
+npm test            # 10 structural checks (RTL sections, alignment, LTR paths, Persian digits …)
 ```
 
 Tested with `docx` 9.7.1 (the version available in Claude's sandbox) and 9.11.0.

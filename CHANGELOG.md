@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Recommended body and heading fonts by document type (`SKILL.md`, section 3) and a font catalog with sources and license notes (`FONTS.md`).
+- `T.titleBold` in the helper module, for heading fonts whose bold is a weight of the same family (Estedad, Vazirmatn, Samim).
 - `.gitattributes` so shell and Python scripts keep LF line endings on Windows clones.
 - README sample section now shows all three pages of the release guide and a rendered RTL figure.
 - README notes the `docx` versions the helper module is tested with (9.7.1 and 9.11.0).

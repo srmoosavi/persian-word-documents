@@ -6,7 +6,7 @@ const d = require("docx");
 const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle, AlignmentType, HeadingLevel, ImageRun, VerticalAlign, TableLayoutType } = d;
 
 const T = { // theme — change freely
-  body: "B Nazanin", title: "B Titr", latin: "Times New Roman", mono: "Consolas",
+  body: "B Nazanin", title: "B Titr", titleBold: false, latin: "Times New Roman", mono: "Consolas",
   navy: "1F3A5F", teal: "1C7C7D", tint: "E3F1F1", line: "C9D1DA", ink: "1E2A36", muted: "5B6B7B", zebra: "F4F7FA",
   W: 9638, // A4 width 11906 − 2×1134 margins (DXA)
 };
@@ -37,9 +37,9 @@ const P = (t, o = {}) => new Paragraph({ bidirectional: true, alignment: o.align
   spacing: { before: o.before || 0, after: o.after ?? 140, line: o.line || 312 }, keepNext: o.keepNext, children: runs(t, o) });
 const H1 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_1, bidirectional: true, alignment: AlignmentType.BOTH, keepNext: true,
   spacing: { before: 440, after: 220 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: T.teal, space: 6 } },
-  children: [run(t, { font: T.title, size: 34, color: T.navy })] });
+  children: [run(t, { font: T.title, bold: T.titleBold, size: 34, color: T.navy })] });
 const H2 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_2, bidirectional: true, alignment: AlignmentType.BOTH, keepNext: true,
-  spacing: { before: 260, after: 120 }, children: [run(t, { font: T.title, size: 27, color: T.teal })] });
+  spacing: { before: 260, after: 120 }, children: [run(t, { font: T.title, bold: T.titleBold, size: 27, color: T.teal })] });
 const bullet = (t) => new Paragraph({ bidirectional: true, alignment: AlignmentType.BOTH, numbering: { reference: "bul", level: 0 },
   spacing: { after: 90, line: 312 }, children: runs(t) });
 const num = (i, t) => new Paragraph({ bidirectional: true, alignment: AlignmentType.BOTH, indent: { left: 560, hanging: 400 },
@@ -100,8 +100,8 @@ function leftBlock(paragraphs, leftWidth = 4238) {
 const docDefaults = () => ({
   styles: { default: { document: { run: { font: font(T.body), size: 26, sizeComplexScript: 26, rightToLeft: true, language: { value: "en-US", bidirectional: "fa-IR" } } } },
     paragraphStyles: [
-      { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: font(T.title), size: 34, sizeComplexScript: 34, color: T.navy }, paragraph: { outlineLevel: 0 } },
-      { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: font(T.title), size: 27, sizeComplexScript: 27, color: T.teal }, paragraph: { outlineLevel: 1 } }] },
+      { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: font(T.title), bold: T.titleBold, boldComplexScript: T.titleBold, size: 34, sizeComplexScript: 34, color: T.navy }, paragraph: { outlineLevel: 0 } },
+      { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: font(T.title), bold: T.titleBold, boldComplexScript: T.titleBold, size: 27, sizeComplexScript: 27, color: T.teal }, paragraph: { outlineLevel: 1 } }] },
   numbering: { config: [{ reference: "bul", levels: [{ level: 0, format: d.LevelFormat.BULLET, text: "■", alignment: AlignmentType.START,
     style: { paragraph: { indent: { left: 520, hanging: 300 } }, run: { color: T.teal, size: 16, sizeComplexScript: 16 } } }] }] },
 });
