@@ -106,7 +106,7 @@ The module also works without Claude:
 ```bash
 npm ci
 npm run example     # writes examples/minimal-letter.docx
-npm test            # 9 structural checks (RTL sections, alignment, LTR paths, Persian digits …)
+npm test            # 10 structural checks (RTL sections, alignment, LTR paths, Persian digits …)
 ```
 
 Tested with `docx` 9.7.1 (the version available in Claude's sandbox) and 9.11.0.
